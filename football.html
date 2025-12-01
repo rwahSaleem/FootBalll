@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neo Tournament Selector</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body{
+      background:#0d0f16;
+      font-family: 'Poppins', sans-serif;
+      color:#fff;
+    }
+
+    .neo-card{
+      background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.06);
+      backdrop-filter: blur(10px);
+      padding:25px;
+      border-radius:18px;
+      box-shadow:0 10px 35px rgba(0,0,0,0.4);
+      transition:0.3s;
+    }
+
+    .neo-card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 18px 45px rgba(0,0,0,0.55);
+    }
+
+    .team-tile{
+      border-radius:16px;
+      background:rgba(255,255,255,0.06);
+      padding:18px;
+      text-align:center;
+      transition:0.3s;
+      border:1px solid rgba(255,255,255,0.08);
+      cursor:pointer;
+    }
+
+    .team-tile:hover{
+      background:rgba(255,255,255,0.18);
+      transform:scale(1.03);
+    }
+
+    .team-logo{
+      height:60px;
+      width:60px;
+      border-radius:50%;
+      background:#fff;
+      color:#000;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      margin:auto;
+      font-size:20px;
+    }
+
+    .match-box{
+      padding:16px;
+      border-radius:12px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:14px;
+    }
+
+    .score-input{
+      background:rgba(255,255,255,0.15);
+      border:0;
+      width:65px;
+      text-align:center;
+      font-weight:600;
+      color:#fff;
+      border-radius:6px;
+    }
+
+    .points-table td, .points-table th{ color:#fff }
+
+    .glow-btn{
+      background:linear-gradient(90deg,#02d9ff,#0077ff);
+      border:0;
+      color:#fff;
+      padding:10px 20px;
+      border-radius:10px;
+      font-weight:600;
+      box-shadow:0 0 15px rgba(0,119,255,0.4);
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="container py-5">
+  <h2 class="mb-4 text-center fw-bold">⚽ Neo Football Tournament Builder</h2>
+
+  <!-- TEAM SELECTOR -->
+  <div class="neo-card mb-4">
+    <h4 class="mb-3">Select Teams</h4>
+    <div class="row g-3">
+
+      <div class="col-md-4">
+        <div class="team-tile" onclick="toggleTeam('A')">
+          <div class="team-logo">A</div>
+          <h5 class="mt-2">Team A</h5>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="team-tile" onclick="toggleTeam('B')">
+          <div class="team-logo">B</div>
+          <h5 class="mt-2">Team B</h5>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="team-tile" onclick="toggleTeam('C')">
+          <div class="team-logo">C</div>
+          <h5 class="mt-2">Team C</h5>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="glow-btn mt-3" onclick="generateMatches()">Generate Match Fixtures</button>
+  </div>
+
+  <!-- MATCHES -->
+  <div class="neo-card mb-4">
+    <h4 class="mb-3">Match Fixtures</h4>
+    <div id="matchList"></div>
+
+    <button class="glow-btn mt-3" onclick="calculatePoints()">Update Points</button>
+  </div>
+
+  <!-- POINTS TABLE -->
+  <div class="neo-card">
+    <h4 class="mb-3">Points Table</h4>
+    <table class="table points-table">
+      <thead>
+        <tr>
+          <th>Team</th>
+          <th>MP</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>Pts</th>
+        </tr>
+      </thead>
+      <tbody id="pointsBody"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+let activeTeams = ['A','B','C']
+let matches = []
+
+function toggleTeam(team){
+  if(activeTeams.includes(team)) activeTeams = activeTeams.filter(t=>t!==team)
+  else activeTeams.push(team)
+}
+
+function generateMatches(){
+  const teams = activeTeams
+  matches = []
+
+  for(let i=0;i<teams.length;i++){
+    for(let j=i+1;j<teams.length;j++){
+      matches.push({home:teams[i], away:teams[j], h:"", a:""})
+    }
+  }
+
+  renderMatches()
+}
+
+function renderMatches(){
+  const box = document.getElementById('matchList')
+  box.innerHTML = ''
+
+  matches.forEach((m,i)=>{
+    box.innerHTML += `
+      <div class="match-box">
+        <div><strong>${m.home}</strong> vs <strong>${m.away}</strong></div>
+        <div>
+          <input type="number" placeholder="0" class="score-input" onchange="saveScore(${i}, 'h', this.value)"> :
+          <input type="number" placeholder="0" class="score-input" onchange="saveScore(${i}, 'a', this.value)">
+        </div>
+      </div>`
+  })
+}
+
+function saveScore(i, side, val){ matches[i][side] = parseInt(val) }
+
+function calculatePoints(){
+  let table = {}
+  activeTeams.forEach(t=> table[t] = {team:t,MP:0,W:0,D:0,L:0,GF:0,GA:0,Pts:0})
+
+  matches.forEach(m=>{
+    if(m.h === '' || m.a === '') return
+
+    table[m.home].MP++
+    table[m.away].MP++
+    table[m.home].GF += m.h; table[m.home].GA += m.a
+    table[m.away].GF += m.a; table[m.away].GA += m.h
+
+    if(m.h > m.a){ table[m.home].W++; table[m.home].Pts+=3; table[m.away].L++ }
+    else if(m.h < m.a){ table[m.away].W++; table[m.away].Pts+=3; table[m.home].L++ }
+    else{ table[m.home].D++; table[m.away].D++; table[m.home].Pts++; table[m.away].Pts++ }
+  })
+
+  const sorted = Object.values(table).sort((a,b)=>b.Pts-a.Pts)
+
+  const body = document.getElementById('pointsBody')
+  body.innerHTML = ''
+  sorted.forEach(r=>{
+    body.innerHTML += `<tr>
+      <td>${r.team}</td>
+      <td>${r.MP}</td><td>${r.W}</td><td>${r.D}</td><td>${r.L}</td>
+      <td>${r.GF}</td><td>${r.GA}</td><td>${r.Pts}</td>
+    </tr>`
+  })
+}
+</script>
+
+</body>
+</html>

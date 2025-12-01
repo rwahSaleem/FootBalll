@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Football Tournament 2024</title>
+  <link rel="stylesheet" href="tournament.css">
+</head>
+<body>
+
+<!-- Hero Section -->
+<section class="hero">
+  <img src="assets/stadium-hero.jpg" alt="Stadium" class="hero-img">
+  <div class="hero-overlay">
+    <h1>Football Tournament 2024</h1>
+    <p>Championship League</p>
+  </div>
+</section>
+
+<main class="container">
+
+  <!-- Team Selection -->
+<section id="teams">
+  <h2>Select Your Team</h2>
+  <div class="team-grid">
+
+    <div class="team-card team-a">
+      <img src="assets/team-a.png" alt="Team A Logo" class="team-logo">
+      <h3>Team A</h3>
+
+      <div class="points">
+        <span class="label">Points</span>
+        <span class="badge green">18</span>
+      </div>
+
+      <div class="stats-wrapper">
+        <div class="stats">
+          <div><strong>8</strong><span>Played</span></div>
+          <div><strong class="won">6</strong><span>Won</span></div>
+          <div><strong class="lost">2</strong><span>Lost</span></div>
+        </div>
+      </div>
+
+      <button class="select-btn">Select Team</button>
+    </div>
+
+    <div class="team-card team-b">
+      <img src="assets/team-b.png" alt="Team B Logo" class="team-logo">
+      <h3>Team B</h3>
+
+      <div class="points">
+        <span class="label">Points</span>
+        <span class="badge blue">15</span>
+      </div>
+
+      <div class="stats-wrapper">
+        <div class="stats">
+          <div><strong>8</strong><span>Played</span></div>
+          <div><strong class="won">5</strong><span>Won</span></div>
+          <div><strong class="lost">3</strong><span>Lost</span></div>
+        </div>
+      </div>
+
+      <button class="select-btn">Select Team</button>
+    </div>
+
+    <div class="team-card team-c">
+      <img src="assets/team-c.png" alt="Team C Logo" class="team-logo">
+      <h3>Team C</h3>
+
+      <div class="points">
+        <span class="label">Points</span>
+        <span class="badge red">9</span>
+      </div>
+
+      <div class="stats-wrapper">
+        <div class="stats">
+          <div><strong>8</strong><span>Played</span></div>
+          <div><strong class="won">3</strong><span>Won</span></div>
+          <div><strong class="lost">5</strong><span>Lost</span></div>
+        </div>
+      </div>
+
+      <button class="select-btn">Select Team</button>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- Tournament Standings -->
+  <section id="standings">
+    <h2>Tournament Standings</h2>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Team</th>
+          <th>Played</th>
+          <th>Won</th>
+          <th>Lost</th>
+          <th>Points</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>🏆 1</td>
+          <td>Team A</td>
+          <td>8</td>
+          <td class="won">6</td>
+          <td class="lost">2</td>
+          <td><span class="badge green">18</span></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Team B</td>
+          <td>8</td>
+          <td class="won">5</td>
+          <td class="lost">3</td>
+          <td><span class="badge blue">15</span></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Team C</td>
+          <td>8</td>
+          <td class="won">3</td>
+          <td class="lost">5</td>
+          <td><span class="badge red">9</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+</body>
+</html>
